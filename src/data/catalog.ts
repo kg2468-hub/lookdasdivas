@@ -9,8 +9,8 @@ export const STORE_CONFIG = {
   cityBase: 'Maceió — AL',
   addressNote: 'Endereço físico em breve',
   creatorName: 'Erick Henrique',
-  creatorHandle: '@erickhenriquesm',
-  creatorUrl: 'https://instagram.com/erickhenriquesm',
+  creatorHandle: '@erikhenriquesm',
+  creatorUrl: 'https://instagram.com/erikhenriquesm',
   deliveryRatePerKmCents: 350, // Prévia para o futuro módulo de cálculo por km no back-end
 };
 
