@@ -1,8 +1,7 @@
 import { useState } from 'react';
-import { Heart, LinkSimple, Star } from '@phosphor-icons/react';
+import { Heart, LinkSimple } from '@phosphor-icons/react';
 import type { Product } from '../../types/store';
-import { CATEGORY_LABELS } from '../../data/catalog';
-import { calculateInstallmentValue, formatCurrencyBRL } from '../../core/security/sanitize';
+import { formatCurrencyBRL } from '../../core/security/sanitize';
 
 interface ProductCardProps {
   product: Product;
@@ -82,14 +81,6 @@ export function ProductCard({
       </div>
 
       <div className="product-card__info">
-        <div className="product-card__row">
-          <span className="product-card__category">{CATEGORY_LABELS[product.category]}</span>
-          <span className="product-card__rating" aria-label={`Nota ${product.ratingAverage}`}>
-            <Star size={12} weight="fill" color="var(--accent-gold)" aria-hidden="true" />
-            {product.ratingAverage.toFixed(1)}
-          </span>
-        </div>
-
         <button
           type="button"
           className="product-card__title"
@@ -106,11 +97,6 @@ export function ProductCard({
             </span>
           )}
         </div>
-
-        <span className="product-card__installments">
-          ou {product.installments}x de{' '}
-          {calculateInstallmentValue(product.priceCents, product.installments)} sem juros
-        </span>
 
         {product.colors.length > 0 && (
           <div className="swatch-row" role="group" aria-label={`Cores disponíveis para ${product.name}`}>

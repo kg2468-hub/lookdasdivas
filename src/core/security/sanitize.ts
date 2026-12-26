@@ -52,9 +52,18 @@ export function isSafeInternalOrHttpsUrl(url: string): boolean {
   }
 }
 
+const PRODUCTION_SITE_URL = 'https://kg2468-hub.github.io/lookdasdivas';
+
 export function buildSafeProductUrl(slug: string): string {
   const safeSlug = sanitizeSlug(slug) ?? '';
-  if (typeof window === 'undefined') return `/?produto=${encodeURIComponent(safeSlug)}`;
+  if (typeof window === 'undefined') {
+    return `${PRODUCTION_SITE_URL}/p/${encodeURIComponent(safeSlug)}/`;
+  }
+  const host = window.location.hostname;
+  const isLocal = host === 'localhost' || host === '127.0.0.1';
+  if (!isLocal) {
+    return `${PRODUCTION_SITE_URL}/p/${encodeURIComponent(safeSlug)}/`;
+  }
   const url = new URL(window.location.href);
   url.searchParams.set('produto', safeSlug);
   url.hash = '';

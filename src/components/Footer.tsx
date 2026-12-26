@@ -1,4 +1,4 @@
-import { InstagramLogo, ShieldCheck, WhatsappLogo } from '@phosphor-icons/react';
+import { InstagramLogo, MapPin, ShieldCheck, WhatsappLogo } from '@phosphor-icons/react';
 import type { ProductCategory } from '../types/store';
 import { CATEGORY_LABELS, STORE_CONFIG } from '../data/catalog';
 import { buildWhatsAppOrderUrl } from '../core/security/sanitize';
@@ -20,9 +20,20 @@ export function Footer({ onSelectCategory, onOpenDiagnostics }: FooterProps) {
         <div className="footer-grid">
           <div>
             <p className="footer-brand">{STORE_CONFIG.brandName}</p>
-            <p style={{ fontSize: '0.84rem', color: '#c4b8ac', maxWidth: '34ch', lineHeight: 1.65 }}>
-              Moda feminina, bolsas, calçados e acessórios escolhidos com delicadeza para vestir
-              momentos reais com conforto e sofisticação.
+            <p
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.4rem',
+                fontSize: '0.84rem',
+                color: '#c4b8ac',
+              }}
+            >
+              <MapPin size={15} weight="light" aria-hidden="true" />
+              <span>{STORE_CONFIG.cityBase}</span>
+            </p>
+            <p style={{ fontSize: '0.76rem', color: '#9c9085', marginTop: '0.25rem' }}>
+              {STORE_CONFIG.addressNote}
             </p>
           </div>
 
@@ -42,7 +53,7 @@ export function Footer({ onSelectCategory, onOpenDiagnostics }: FooterProps) {
           </div>
 
           <div>
-            <h3 className="footer-heading">Atendimento</h3>
+            <h3 className="footer-heading">Contato</h3>
             <ul className="footer-links">
               <li>
                 <a
@@ -52,7 +63,7 @@ export function Footer({ onSelectCategory, onOpenDiagnostics }: FooterProps) {
                   style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}
                 >
                   <WhatsappLogo size={16} weight="light" aria-hidden="true" />
-                  <span>Pedido via WhatsApp</span>
+                  <span>WhatsApp</span>
                 </a>
               </li>
               <li>
@@ -61,15 +72,6 @@ export function Footer({ onSelectCategory, onOpenDiagnostics }: FooterProps) {
                   <span>{STORE_CONFIG.instagramHandle}</span>
                 </span>
               </li>
-              <li>{STORE_CONFIG.cityBase}</li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="footer-heading">Arquitetura & Segurança</h3>
-            <ul className="footer-links">
-              <li>Navegação protegida e sanitizada</li>
-              <li>Links dinâmicos por peça</li>
               <li>
                 <button
                   type="button"
@@ -77,7 +79,7 @@ export function Footer({ onSelectCategory, onOpenDiagnostics }: FooterProps) {
                   style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}
                 >
                   <ShieldCheck size={15} weight="light" aria-hidden="true" />
-                  <span>Monitor de blocos</span>
+                  <span>Status dos blocos</span>
                 </button>
               </li>
             </ul>
@@ -86,9 +88,19 @@ export function Footer({ onSelectCategory, onOpenDiagnostics }: FooterProps) {
 
         <div className="footer-bottom">
           <span>
-            © {new Date().getFullYear()} {STORE_CONFIG.brandName}. Todos os direitos reservados.
+            © {new Date().getFullYear()} {STORE_CONFIG.brandName} · {STORE_CONFIG.cityBase}
           </span>
-          <span>Vitrine preparada para integração segura com Pix, cartão e frete por km.</span>
+          <span>
+            Criado por <strong>{STORE_CONFIG.creatorName}</strong> ·{' '}
+            <a
+              href={STORE_CONFIG.creatorUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-creator-link"
+            >
+              {STORE_CONFIG.creatorHandle}
+            </a>
+          </span>
         </div>
       </div>
     </footer>

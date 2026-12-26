@@ -1,12 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import {
-  ArrowRight,
-  Check,
-  ShieldCheck,
-  Sparkle,
-  Truck,
-  WhatsappLogo,
-} from '@phosphor-icons/react';
+import { ArrowRight, Check } from '@phosphor-icons/react';
 import type {
   AuthUser,
   CartItem,
@@ -15,19 +8,14 @@ import type {
   ProductCategory,
   ProductReview,
 } from './types/store';
-import {
-  HERO_SLIDES,
-  INITIAL_PRODUCTS,
-  INITIAL_REVIEWS,
-  STORE_CONFIG,
-} from './data/catalog';
+import { HERO_SLIDES, INITIAL_PRODUCTS, INITIAL_REVIEWS } from './data/catalog';
 import {
   clearIncidentReports,
   subscribeIncidentReports,
 } from './core/quarantine/errorTelemetry';
 import { ModuleBoundary } from './core/quarantine/ModuleBoundary';
 import { useDynamicRoute } from './core/router/useDynamicRoute';
-import { buildSafeProductUrl, formatCurrencyBRL } from './core/security/sanitize';
+import { buildSafeProductUrl } from './core/security/sanitize';
 import { TopOverlayBar } from './modules/header-hero/TopOverlayBar';
 import { HeroCarousel } from './modules/header-hero/HeroCarousel';
 import { SearchOverlay } from './modules/search/SearchOverlay';
@@ -355,45 +343,6 @@ export default function App() {
               </div>
             )}
 
-            {/* Faixa sutil de confiança */}
-            <div className="trust-ribbon" aria-label="Diferenciais da loja">
-              <div className="container trust-ribbon__grid">
-                <div className="trust-item">
-                  <Truck size={22} weight="light" aria-hidden="true" />
-                  <div>
-                    <strong>Entrega por distância</strong>
-                    <span>
-                      Frete grátis acima de {formatCurrencyBRL(STORE_CONFIG.freeShippingThresholdCents)}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="trust-item">
-                  <WhatsappLogo size={22} weight="light" aria-hidden="true" />
-                  <div>
-                    <strong>Link direto WhatsApp</strong>
-                    <span>Compartilhe qualquer peça em 1 clique</span>
-                  </div>
-                </div>
-
-                <div className="trust-item">
-                  <ShieldCheck size={22} weight="light" aria-hidden="true" />
-                  <div>
-                    <strong>Vitrine protegida</strong>
-                    <span>Dados validados e fluxo seguro</span>
-                  </div>
-                </div>
-
-                <div className="trust-item">
-                  <Sparkle size={22} weight="light" aria-hidden="true" />
-                  <div>
-                    <strong>Curadoria delicada</strong>
-                    <span>Roupas, bolsas, sapatos e joias</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
             {/* Vitrine Principal Filtrável */}
             <ModuleBoundary moduleName="Vitrine de Produtos">
               <ProductShowcase
@@ -420,19 +369,14 @@ export default function App() {
                       />
                     </div>
                     <div className="editorial-split__copy">
-                      <span className="section-header__eyebrow">As mais desejadas</span>
+                      <span className="section-header__eyebrow">Favoritas</span>
                       <h2
                         id="bestsellers-heading"
                         className="section-header__title"
                         style={{ textAlign: 'left' }}
                       >
-                        Escolhidas por quem já vestiu
+                        Mais desejadas
                       </h2>
-                      <p style={{ color: 'var(--ink-secondary)', fontSize: '0.94rem', fontWeight: 300 }}>
-                        Peças com as melhores avaliações das nossas clientes. Veja cada detalhe,
-                        compare cores e decida se prefere finalizar direto pelo site ou enviar o
-                        link no WhatsApp da loja.
-                      </p>
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
                         {bestSellers.map((item) => (
                           <button
@@ -450,7 +394,7 @@ export default function App() {
                         className="btn btn--primary"
                         onClick={() => handleSelectCategoryAndScroll('bolsas')}
                       >
-                        <span>Ver bolsas & acessórios</span>
+                        <span>Ver acessórios</span>
                         <ArrowRight size={16} weight="light" aria-hidden="true" />
                       </button>
                     </div>

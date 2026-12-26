@@ -40,14 +40,9 @@ export function ProductShowcase({
     <section id="vitrine-section" className="section" aria-labelledby="vitrine-heading">
       <div className="container">
         <div className="section-header">
-          <span className="section-header__eyebrow">Curadoria Atemporal</span>
           <h2 id="vitrine-heading" className="section-header__title">
-            Peças em destaque
+            Destaques
           </h2>
-          <p className="section-header__subtitle">
-            Navegue livremente, veja cores, tamanhos e avaliações reais. Compre pelo site ou copie o
-            link da sua peça favorita para enviar no WhatsApp.
-          </p>
         </div>
 
         <div className="category-tabs" role="tablist" aria-label="Filtrar vitrine por categoria">

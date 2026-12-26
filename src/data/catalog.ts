@@ -2,11 +2,15 @@ import type { HeroBannerSlide, Product, ProductCategory, ProductReview } from '.
 
 export const STORE_CONFIG = {
   brandName: 'Look das Divas',
-  brandTagline: 'Curadoria feminina atemporal',
-  whatsappPhone: '5511999999999', // Substituir pelo número oficial da loja no lançamento
+  brandTagline: 'Moda feminina',
+  whatsappPhone: '5582999999999', // Substituir pelo número oficial da loja em Maceió
   instagramHandle: '@lookdasdivas',
   freeShippingThresholdCents: 49900,
-  cityBase: 'São Paulo — SP',
+  cityBase: 'Maceió — AL',
+  addressNote: 'Endereço físico em breve',
+  creatorName: 'Erick Henrique',
+  creatorHandle: '@erickhenriquesm',
+  creatorUrl: 'https://instagram.com/erickhenriquesm',
   deliveryRatePerKmCents: 350, // Prévia para o futuro módulo de cálculo por km no back-end
 };
 
@@ -23,10 +27,10 @@ export const CATEGORY_LABELS: Record<ProductCategory, string> = {
 export const HERO_SLIDES: HeroBannerSlide[] = [
   {
     id: 'slide-colecao-lumiere',
-    eyebrow: 'Coleção Essência 2026',
-    title: 'Elegância suave para todos os dias',
-    subtitle: 'Tecidos fluidos, seda lavada e tons acolhedores pensados para acompanhar seu ritmo.',
-    ctaLabel: 'Explorar novidades',
+    eyebrow: 'Coleção 2026',
+    title: 'Elegância leve',
+    subtitle: 'Seda, linho e tons naturais.',
+    ctaLabel: 'Ver coleção',
     imageUrl: './images/hero-colecao.jpg',
     imageAlt: 'Modelo usando vestido midi em seda marfim em ambiente iluminado',
     targetCategory: 'vestidos',
@@ -34,10 +38,10 @@ export const HERO_SLIDES: HeroBannerSlide[] = [
   },
   {
     id: 'slide-black-semana',
-    eyebrow: 'Temporada Especial',
-    title: 'Seleção exclusiva com até 25% off',
-    subtitle: 'Descontos aplicados diretamente em bolsas, alfaiataria e peças desejadas da estação.',
-    ctaLabel: 'Ver seleção em oferta',
+    eyebrow: 'Especial',
+    title: 'Até 25% off',
+    subtitle: 'Bolsas, alfaiataria e desejados.',
+    ctaLabel: 'Ver ofertas',
     imageUrl: './images/hero-promocao.jpg',
     imageAlt: 'Bolsa de couro caramelo, tricô marfim e colar dourado sobre pedra travertino',
     targetCategory: 'bolsas',
@@ -45,10 +49,10 @@ export const HERO_SLIDES: HeroBannerSlide[] = [
   },
   {
     id: 'slide-acessorios-delicados',
-    eyebrow: 'Detalhes que completam',
-    title: 'Bolsas, sandálias e colares dourados',
-    subtitle: 'Combinações delicadas em ouro 18k banhado, pérolas naturais e couro macio.',
-    ctaLabel: 'Ver acessórios',
+    eyebrow: 'Acessórios',
+    title: 'Detalhes em ouro',
+    subtitle: 'Bolsas, sandálias e colares.',
+    ctaLabel: 'Explorar',
     imageUrl: './images/hero-acessorios.jpg',
     imageAlt: 'Composição delicada com bolsa bege, sandália nude e colares de pérola em pedra clara',
     targetCategory: 'joias',
